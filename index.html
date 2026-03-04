@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>STS Pemrograman Web</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #000000);
+    color: white;
+    text-align: center;
+}
+
+.wrapper {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 170, 255, 0.2);
+}
+
+h1 { margin-bottom: 30px; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    margin: 10px;
+    background: transparent;
+    border: 2px solid #00bfff;
+    color: #00bfff;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #00bfff;
+    color: black;
+    box-shadow: 0 0 20px #00bfff, 0 0 40px #00bfff;
+    transform: scale(1.08);
+}
+
+input {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+    width: 70%;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gallery img {
+    width: 250px;
+    border-radius: 15px;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(0,191,255,0.3);
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #00bfff, 0 0 50px #00bfff;
+}
+
+.hidden { display: none; }
+
+.result { margin-top: 20px; }
+
+.back { margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- HOME -->
+<div id="home">
+    <h1>STS PEMROGRAMAN WEB</h1>
+    <button class="btn" onclick="showPage('biodata')">Form Biodata</button>
+    <button class="btn" onclick="showPage('xampp')">XAMPP</button>
+    <button class="btn" onclick="showPage('laragon')">Laragon</button>
+</div>
+
+<!-- BIODATA -->
+<div id="biodata" class="hidden">
+    <h1>Form Biodata</h1>
+
+    <input type="text" id="nama" placeholder="Nama"><br>
+    <input type="text" id="kelas" placeholder="Kelas"><br>
+    <input type="text" id="alamat" placeholder="Alamat"><br>
+    <input type="date" id="tgl"><br>
+
+    <button class="btn" onclick="hitungUmur()">Save</button>
+
+    <div class="result" id="hasil"></div>
+
+    <div class="back">
+        <button class="btn" onclick="showPage('home')">Go Back</button>
+    </div>
+</div>
+
+<!-- XAMPP PAGE -->
+<div id="xampp" class="hidden">
+    <h1>XAMPP PAGE</h1>
+    <button class="btn" onclick="showPage('xamppOutput')">Output</button>
+    <button class="btn" onclick="showPage('xamppCode')">Code</button>
+    <div class="back">
+        <button class="btn" onclick="showPage('home')">Go Back</button>
+    </div>
+</div>
+
+<div id="xamppOutput" class="hidden">
+    <h1>TAMPILAN XAMPP</h1>
+    <div class="gallery">
+        <img src="images/serverxampp.png">
+        <img src="images/strukturxampp.png">
+        <img src="images/biodata.png">
+        <img src="images/biodata1.png">
+    </div>
+    <button class="btn" onclick="showPage('xampp')">Go Back</button>
+</div>
+
+<div id="xamppCode" class="hidden">
+    <h1>XAMPP Code</h1>
+    <div class="gallery">
+        <img src="images/xampp1.png">
+        <img src="images/xampp2.png">
+        <img src="images/xampp3.png">
+        <img src="images/xampp4.png">
+        <img src="images/xampp5.png">
+        <img src="images/xampp6.png">
+    </div>
+    <button class="btn" onclick="showPage('xampp')">Go Back</button>
+</div>
+
+<!-- LARAGON PAGE -->
+<div id="laragon" class="hidden">
+    <h1>LARAGON PAGE</h1>
+    <button class="btn" onclick="showPage('laragonOutput')">Tampilan Server</button>
+    <button class="btn" onclick="showPage('laragonCode')">Coding</button>
+    <div class="back">
+        <button class="btn" onclick="showPage('home')">Go Back</button>
+    </div>
+</div>
+
+<div id="laragonOutput" class="hidden">
+    <h1>TAMPILAN LARAGON</h1>
+    <div class="gallery">
+        <img src="images/serverlaragon.png">
+        <img src="images/strukturlaragon.png">
+        <img src="images/biodata.png">
+        <img src="images/biodata1.png">
+    </div>
+    <button class="btn" onclick="showPage('laragon')">Go Back</button>
+</div>
+
+<div id="laragonCode" class="hidden">
+    <h1>Laragon Code</h1>
+    <div class="gallery">
+        <img src="images/laragon1.png">
+        <img src="images/laragon2.png">
+        <img src="images/laragon3.png">
+        <img src="images/laragon4.png">
+        <img src="images/laragon5.png">
+        <img src="images/laragon6.png">
+    </div>
+    <button class="btn" onclick="showPage('laragon')">Go Back</button>
+</div>
+
+</div>
+
+<script>
+function showPage(pageId) {
+    const sections = document.querySelectorAll(".wrapper > div");
+    sections.forEach(sec => sec.classList.add("hidden"));
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+function hitungUmur() {
+    const nama = document.getElementById("nama").value;
+    const kelas = document.getElementById("kelas").value;
+    const alamat = document.getElementById("alamat").value;
+    const tgl = document.getElementById("tgl").value;
+
+    if (!nama || !kelas || !alamat || !tgl) {
+        alert("Isi semua data dulu!");
+        return;
+    }
+
+    const today = new Date();
+    const birth = new Date(tgl);
+    let umur = today.getFullYear() - birth.getFullYear();
+
+    const m = today.getMonth() - birth.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+        umur--;
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "<h3>Hasil Biodata:</h3>" +
+        "Nama: " + nama + "<br>" +
+        "Kelas: " + kelas + "<br>" +
+        "Alamat: " + alamat + "<br>" +
+        "Umur: " + umur + " tahun";
+}
+</script>
+
+</body>
+</html>
